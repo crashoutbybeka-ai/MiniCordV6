@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniCord Theme Marketplace</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar" id="sidebar">
+
+        <button id="side_btn">&lt;</button>
+
+        <button id="servers">Servers</button>
+
+        <button id="settings">Settings</button>
+
+        <button id="thememarketplace">Theme Marketplace</button>
+
+        <button id="logout">Logout</button>
+
+    </div>
+
+
+    <!-- Marketplace -->
+
+    <div id="pages" class="marketplace-page">
+
+        <section class="marketplace-section">
+
+            <div class="marketplace-shell">
+
+                <div class="marketplace-card">
+
+                    <!-- Header -->
+
+                    <div class="market-header">
+
+                        <div>
+
+                            <h1>MiniCord Theme Marketplace</h1>
+
+                            <p>
+                                Discover community-made themes or upload your own.
+                            </p>
+
+                        </div>
+
+                        <input
+                            id="themeSearch"
+                            class="theme-search"
+                            type="search"
+                            placeholder="Search themes..."
+                        >
+
+                    </div>
+
+
+                    <!-- Featured Theme -->
+
+                    <div class="featured-theme">
+
+                        <div class="featured-text">
+
+                            <span class="featured-label">
+                                FEATURED
+                            </span>
+
+                            <h2>Glass Aurora</h2>
+
+                            <p>
+
+                                One of the highest rated themes in the
+                                MiniCord community.
+
+                            </p>
+
+                            <button id="applyFeaturedTheme">
+
+                                Apply Featured Theme
+
+                            </button>
+
+                        </div>
+
+                        <div class="featured-preview">
+
+                            Theme Preview
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Marketplace Body -->
+
+                    <div class="market-body">
+
+
+                        <!-- Left Sidebar -->
+
+                        <aside class="market-filters">
+
+                            <h3>Browse</h3>
+
+                            <button class="filterButton active">
+                                All Themes
+                            </button>
+
+                            <button class="filterButton">
+                                Dark
+                            </button>
+
+                            <button class="filterButton">
+                                Light
+                            </button>
+
+                            <button class="filterButton">
+                                Glass
+                            </button>
+
+                            <button class="filterButton">
+                                Gaming
+                            </button>
+
+                            <button class="filterButton">
+                                Anime
+                            </button>
+
+                            <button class="filterButton">
+                                Minimal
+                            </button>
+
+                            <hr>
+
+                            <label class="upload-card">
+
+                                <strong>Upload Theme</strong>
+
+                                <span>
+
+                                    Share your CSS theme with everyone.
+
+                                </span>
+
+                                <input
+                                    id="themeUpload"
+                                    type="file"
+                                    accept=".css,text/css"
+                                >
+
+                            </label>
+
+                            <button
+                                id="applySharedTheme"
+                                type="button"
+                            >
+                                Apply Selected Theme
+                            </button>
+
+                            <button
+                                id="backToSettings"
+                                type="button"
+                            >
+                                Back to Settings
+                            </button>
+
+                        </aside>
+
+
+                        <!-- Theme Grid -->
+
+                        <main class="market-content">
+
+                            <div class="market-toolbar">
+
+                                <div id="marketplaceStatus"
+                                     class="settings-status">
+
+                                    Loading themes...
+
+                                </div>
+
+                                <div class="market-sort">
+
+                                    <label>
+
+                                        Sort By
+
+                                        <select id="sortThemes">
+
+                                            <option>
+                                                Most Popular
+                                            </option>
+
+                                            <option>
+                                                Highest Rated
+                                            </option>
+
+                                            <option>
+                                                Newest
+                                            </option>
+
+                                            <option>
+                                                Oldest
+                                            </option>
+
+                                        </select>
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- JS Generates Cards Here -->
+
+                            <div
+                                id="themeList"
+                                class="theme-grid"
+                            ></div>
+
+                        </main>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- Scripts -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../Scripts/appCore.js"></script>
+
+    <script src="../Scripts/supabaseClient.js"></script>
+
+    <script src="../Scripts/Theme.js"></script>
+
+    <script src="../Scripts/sidebar.js" type="module"></script>
+
+    <script src="../Scripts/themeMarketplace copy.js" type="module"></script>
+
+    <script>
+
+        window.addEventListener("DOMContentLoaded", () => {
+
+            if (window.sidebarModule?.bindSidebar) {
+
+                window.sidebarModule.bindSidebar();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

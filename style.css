@@ -1,0 +1,3099 @@
+:root {
+  font-family: 'Comfortaa', sans-serif;
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+
+  /* Main colors */
+  --text-color: rgb(200, 200, 200);
+  --page-background: #252525;
+  --messenger-background: #252525;
+
+  /* Inputs */
+  --input-background: #3a3a3a;
+  --name-input-background: #424242;
+
+  /* Message form */
+  --message-form-background: #2e2e2e;
+  --message-button-background: #30525b;
+  --message-button-text: rgb(194, 178, 199);
+
+  /* Messages */
+  --sent-message-background: #6e6e6e;
+  --received-message-background: #4a4a4a;
+
+  /* Timestamps */
+  --timestamp-color: #96899c;
+
+  /* Buttons */
+  --button-background: #212121;
+  --button-hover-background: #2e2e2e;
+
+  /* Sidebar */
+  --sidebar-background: #343434;
+  --sidebar-button-background: #333333;
+
+  /* Google login */
+  --google-background: #2e2e2e;
+
+  /* Message controls */
+  --delete-button-background: #3a2525;
+  --delete-button-hover-background: #572f2f;
+  --delete-button-text: #d6aaaa;
+
+  /* Sender */
+  --sender-text-color: #d0d0d0;
+}
+
+
+/* ==============================
+   Global
+============================== */
+
+* {
+  color: var(--text-color);
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page-background);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  background: radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255,255,255,0.028) 0%, rgba(180, 210, 255, 0.012) 24%, transparent 70%);
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+body.pointer-moving::before {
+  opacity: 1;
+}
+
+.mouse-tilt {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transform-style: preserve-3d;
+}
+
+.mouse-tilt:hover {
+  box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+}
+
+/* ==============================
+   Pages
+============================== */
+
+#pages {
+  margin: 0;
+  background: var(--page-background);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-page,
+.content-page {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-shell,
+.page-shell {
+  width: min(100%, 520px);
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card,
+.page-card {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+}
+
+.auth-card h1,
+.page-card h1 {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+}
+
+.auth-subtitle,
+.page-card p {
+  margin: 0 0 18px;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+.auth-form,
+.page-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-form input,
+.auth-form button,
+.page-actions button,
+.google-btn {
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 12px 14px;
+}
+
+.auth-form input {
+  background: var(--input-background);
+  color: var(--text-color);
+}
+
+.auth-form button,
+.page-actions button,
+.google-btn {
+  background: var(--message-button-background);
+  color: var(--message-button-text);
+  cursor: pointer;
+}
+
+.auth-form button:hover,
+.page-actions button:hover,
+.google-btn:hover {
+  background-color: var(--button-hover-background);
+}
+
+.line-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 14px 0;
+  opacity: 0.7;
+}
+
+.google-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.google-logo {
+  width: 18px;
+  height: 18px;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.auth-link a {
+  color: #8dd3ff;
+  text-decoration: none;
+}
+
+.loading-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(37, 37, 37, 0.95);
+  color: white;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  z-index: 9999;
+}
+
+.loading-screen.show {
+  display: flex;
+}
+
+
+/* ==============================
+   Messenger
+============================== */
+
+#Messenger {
+  background: var(--messenger-background);
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+
+/* ==============================
+   Message Input
+============================== */
+
+#messageField {
+  color: var(--text-color);
+  background-color: var(--input-background);
+}
+
+#messageField::placeholder {
+  color: rgba(200, 200, 200, 0.55);
+}
+
+
+/* ==============================
+   Messages Container
+============================== */
+
+select{
+  background-color: var(--input-background);
+  color: var(--text-color);
+  border: 0;
+}
+
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  padding-bottom: 70px;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ==============================
+   Message Form
+============================== */
+
+#messageForm {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--message-form-background);
+  display: flex;
+  padding: 10px;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  align-items: center;
+  z-index: 1000;
+}
+
+#messageForm input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  margin-right: 10px;
+  border-radius: 20px;
+  border: 1px solid #2f2c32;
+  outline: none;
+}
+
+#messageForm input[type="text"]:focus {
+  border-color: var(--message-button-background);
+}
+
+#messageForm button {
+  background: var(--message-button-background);
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: var(--message-button-text);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#messageForm button:hover {
+  background-color: var(--button-hover-background);
+}
+
+#messageForm button:active {
+  transform: scale(0.95);
+}
+
+
+/* ==============================
+   Messages
+============================== */
+
+.message{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+    width:fit-content;
+
+    max-width:70%;
+
+}
+
+.message.sent {
+  align-self: flex-end;
+  background-color: var(--sent-message-background);
+  border-bottom-right-radius: 0;
+}
+
+.message.received {
+  align-self: flex-start;
+  background-color: var(--received-message-background);
+  border-bottom-left-radius: 0;
+}
+
+/* ===========================================
+   Discord-Style Message Images
+=========================================== */
+
+.messageImage{
+
+    display:block;
+
+    margin-top:8px;
+
+    max-width:420px;
+
+    max-height:520px;
+
+    width:auto;
+
+    height:auto;
+
+    align-self: center;
+
+    object-fit:contain;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    user-select:none;
+
+    background:#1e1f22;
+
+    transition:
+        transform .15s ease,
+        filter .15s ease;
+
+}
+
+.messageImage{
+
+    width:auto;
+
+    max-width:min(420px, 100%);
+
+    max-height:520px;
+
+}
+
+.messageImage:hover{
+
+    filter:brightness(1.03);
+
+    transform:scale(1.01);
+
+}
+
+/* ==============================
+   Message Sender
+============================== */
+
+.sender {
+  color: var(--sender-text-color);
+  font-weight: bold;
+  margin-bottom: 4px;
+  font-size: 0.9em;
+}
+
+
+/* ==============================
+   Timestamp
+============================== */
+
+.timestamp {
+  font-size: 0.75em;
+  color: var(--timestamp-color);
+  margin-top: 5px;
+  text-align: right;
+}
+
+
+/* ==============================
+   Delete Message Button
+============================== */
+
+/* ==============================
+   Delete Message Button
+============================== */
+
+.deleteMessageButton {
+  position: absolute;
+
+  top: 6px;
+  right: 6px;
+
+  background-color: var(--delete-button-background);
+  color: var(--delete-button-text);
+
+  border: none;
+  border-radius: 8px;
+
+  padding: 4px 8px;
+
+  font-size: 0.7em;
+
+  cursor: pointer;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+
+/* Show delete button when hovering over the message */
+
+.message:hover .deleteMessageButton {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+.deleteMessageButton:hover {
+  background-color: var(--delete-button-hover-background);
+}
+
+
+.deleteMessageButton:active {
+  transform: scale(0.95);
+}
+
+
+/* ==============================
+   User
+============================== */
+
+.User {
+  width: 100px;
+}
+
+
+/* ==============================
+   Name Input
+============================== */
+
+#nameField {
+  background-color: var(--name-input-background);
+  border: 0;
+  outline: none;
+}
+
+
+/* ==============================
+   General Buttons
+============================== */
+
+#submit_name,
+#servers,
+#themeUpload,
+#settings,
+#mod_server,
+#resetTheme,
+#new_server,
+.serverButton,
+.deleteMessageButton,
+#thememarketplace,
+#signInBtn,
+#logout,
+#global_server {
+  background-color: var(--button-background);
+  color: var(--text-color);
+  border: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+
+/* ==============================
+   Button Hover
+============================== */
+
+#submit_name:hover,
+#servers:hover,
+#themeUpload:hover,
+#settings:hover,
+#mod_server:hover,
+#resetTheme:hover,
+#new_server:hover,
+.serverButton:hover,
+.deleteMessageButton:hover,
+#thememarketplace:hover,
+#signInBtn:hover,
+#logout:hover,
+#global_server:hover {
+  background-color: var(--button-hover-background);
+}
+
+#submit_name:active,
+#servers:active,
+#themeUpload:active,
+#settings:active,
+#mod_server:active,
+#resetTheme:active,
+#new_server:active,
+.serverButton:active,
+.deleteMessageButton:active,
+#thememarketplace:active,
+#signInBtn:active,
+#logout:active,
+#global_server:active {
+  transform: scale(0.96);
+}
+
+
+/* ==============================
+   Server Buttons
+============================== */
+
+.serverButton {
+  width: 100%;
+  padding: 12px;
+  margin: 5px 0;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+
+/* ==============================
+   Modern Sidebar
+============================== */
+
+.sidebar {
+    position: fixed;
+    top: 12px;
+    bottom: 12px;
+    width: 280px;
+
+    padding: 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(58,58,58,.88),
+            rgba(44,44,44,.82)
+        );
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 18px 40px rgba(0,0,0,.35);
+
+    transition:
+        left .28s ease,
+        right .28s ease,
+        transform .28s ease;
+
+    overflow-y: auto;
+
+    z-index: 1000;
+}
+
+.sidebar.right{
+    right:-292px;
+}
+
+.sidebar.right.show{
+    right:12px;
+}
+
+.sidebar.left{
+    left:-292px;
+}
+
+.sidebar.left.show{
+    left:12px;
+}
+
+
+/* ==============================
+   Sidebar Button
+============================== */
+
+.sidebar button:not(#copyInviteBtn){
+
+    width:100%;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:14px 16px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.05);
+
+    color:var(--text-color);
+
+    font-size:15px;
+
+    transition:
+        background .18s ease,
+        transform .18s ease,
+        border-color .18s ease;
+
+    border:1px solid transparent;
+
+}
+
+.sidebar button:not(#copyInviteBtn):hover{
+
+    background:rgba(255,255,255,.09);
+
+    border-color:rgba(255,255,255,.08);
+
+    transform:translateX(4px);
+
+}
+
+.sidebar button:not(#copyInviteBtn):active{
+
+    transform:scale(.98);
+
+}
+
+.sidebar #themeUpload:not(#copyInviteBtn){
+
+    width:100%;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:14px 16px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.05);
+
+    color:var(--text-color);
+
+    font-size:15px;
+
+    transition:
+        background .18s ease,
+        transform .18s ease,
+        border-color .18s ease;
+
+    border:1px solid transparent;
+
+}
+
+.sidebar #themeUpload:not(#copyInviteBtn):hover{
+
+    background:rgba(255,255,255,.09);
+
+    border-color:rgba(255,255,255,.08);
+
+    transform:translateX(4px);
+
+}
+
+.sidebar #themeUpload:not(#copyInviteBtn):active{
+
+    transform:scale(.98);
+
+}
+
+.sidebar hr{
+
+    width:100%;
+
+    border:none;
+
+    height:1px;
+
+    background:rgba(255,255,255,.08);
+
+    margin:12px 0;
+
+}
+
+#logout{
+
+    margin-top:auto;
+
+    background:rgba(170,60,60,.14);
+
+    color:#ffb6b6;
+
+}
+
+#logout:hover{
+
+    background:rgba(200,70,70,.22);
+
+}
+
+body.sidebar-open #side_btn {
+  right: 260px;
+}
+
+body.sidebar-open #side_btn.left-position {
+  left: 260px;
+  right: auto;
+}
+
+/* ==============================
+   Google Login
+============================== */
+
+#g_id_onload {
+  background-color: var(--google-background);
+}
+
+
+/* ==============================
+   Empty Messages
+============================== */
+
+.empty {
+  text-align: center;
+  opacity: 0.6;
+  margin-top: 20px;
+  font-family: 'Comfortaa', sans-serif;
+}
+
+
+/* ==============================
+   Scrollbar
+============================== */
+
+#messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+#messages::-webkit-scrollbar-track {
+  background: var(--page-background);
+}
+
+.settings-panel {
+  width: min(560px, 90vw);
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-card h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.settings-card label {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.settings-card select,
+.settings-card input[type="file"] {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: var(--page-background);
+  color: var(--text-color);
+}
+
+.settings-status {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.settings-status.success {
+  color: #7ee88b;
+}
+
+.settings-status.error {
+  color: #ff8f8f;
+}
+
+#messages::-webkit-scrollbar-thumb {
+  background: var(--button-background);
+  border-radius: 10px;
+}
+
+#messages::-webkit-scrollbar-thumb:hover {
+  background: var(--button-hover-background);
+}
+
+.marketplace-page {
+  min-height: 100vh;
+}
+
+.marketplace-section {
+  padding: 36px 24px 48px;
+}
+
+.marketplace-shell {
+  width: min(100%, 720px);
+}
+
+.marketplace-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.marketplace-card h1 {
+  margin-bottom: 4px;
+}
+
+.marketplace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.marketplace-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.marketplace-badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+.marketplace-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 300px) 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.marketplace-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.marketplace-tip {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.marketplace-tip h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+}
+
+.marketplace-tip p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.marketplace-content {
+  min-width: 0;
+}
+
+.theme-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.theme-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
+.theme-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.theme-card p {
+  margin: 0;
+  opacity: 0.75;
+  font-size: 0.9rem;
+}
+
+.theme-card.active {
+  border-color: #8dd3ff;
+  box-shadow: 0 0 0 1px rgba(141, 211, 255, 0.2);
+}
+
+.theme-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.theme-actions button {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.08);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-actions button:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.22);
+  transform: translateY(-1px);
+}
+
+.theme-actions button:active {
+  transform: translateY(0);
+}
+
+.upload-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.04);
+}
+
+.upload-card input {
+  width: 100%;
+}
+
+/* ==================================================
+   Featured Theme Polish
+================================================== */
+
+.featured-theme{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.featured-theme::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(255,255,255,.12),
+            transparent 55%
+        );
+
+    pointer-events:none;
+
+}
+
+.featured-preview{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+
+}
+
+.featured-theme:hover
+.featured-preview{
+
+    transform:scale(1.03);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.25);
+
+}
+
+/* ==================================================
+   Theme Grid Scroll
+================================================== */
+
+.market-content{
+
+    min-width:0;
+
+}
+
+.theme-grid{
+
+    align-items:start;
+
+}
+
+/* ==================================================
+   Smooth Animations
+================================================== */
+
+.theme-card,
+.filterButton,
+.favoriteButton,
+.theme-actions button,
+.theme-search,
+.market-sort select{
+
+    transition:
+        all .22s ease;
+
+}
+
+.theme-card:active{
+
+    transform:scale(.985);
+
+}
+
+/* ==================================================
+   Buttons
+================================================== */
+
+.theme-actions button:first-child{
+
+    background:#4d7b88;
+
+}
+
+.theme-actions button:nth-child(2){
+
+    background:#5b9f6a;
+
+}
+
+.theme-actions button:last-child{
+
+    background:#3a3a3a;
+
+}
+
+.theme-actions button:hover{
+
+    filter:brightness(1.08);
+
+}
+
+/* ==================================================
+   Scrollbars
+================================================== */
+
+.theme-grid::-webkit-scrollbar,
+.market-sidebar::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+.theme-grid::-webkit-scrollbar-thumb,
+.market-sidebar::-webkit-scrollbar-thumb{
+
+    background:#4b4b4b;
+
+    border-radius:999px;
+
+}
+
+.theme-grid::-webkit-scrollbar-thumb:hover,
+.market-sidebar::-webkit-scrollbar-thumb:hover{
+
+    background:#666;
+
+}
+
+/* ==================================================
+   Upload Card
+================================================== */
+
+.upload-card{
+
+    padding:18px;
+
+    border-radius:14px;
+
+    background:#2f2f2f;
+
+}
+
+.upload-card span{
+
+    font-size:.9rem;
+
+    opacity:.7;
+
+}
+
+.upload-card input{
+
+    margin-top:10px;
+
+}
+
+/* ==================================================
+   Status
+================================================== */
+
+.settings-status{
+
+    padding:12px 16px;
+
+    border-radius:10px;
+
+    background:#2f2f2f;
+
+}
+
+.settings-status.success{
+
+    border-left:4px solid #67d567;
+
+}
+
+.settings-status.error{
+
+    border-left:4px solid #ff6565;
+
+}
+
+/* ==================================================
+   Responsive
+================================================== */
+
+@media (max-width:1200px){
+
+    .market-body{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .market-sidebar{
+
+        order:2;
+
+    }
+
+    .market-content{
+
+        order:1;
+
+    }
+
+}
+
+@media (max-width:900px){
+
+    .market-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .theme-search{
+
+        width:100%;
+
+    }
+
+    .featured-theme{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .featured-preview{
+
+        width:100%;
+
+        max-width:400px;
+
+    }
+
+    .market-toolbar{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+}
+
+@media (max-width:700px){
+
+    .theme-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .theme-actions{
+
+        flex-direction:column;
+
+    }
+
+    .theme-actions button{
+
+        width:100%;
+
+    }
+
+}
+
+.message .deleteIcon {
+  right: 5px;
+}
+
+.google-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--google-background);
+    color: var(--text-color);
+    font-size: 14px;
+    font-weight: 500;
+    font-family: "Roboto", sans-serif;
+    border: 1px solid #747775;
+    border-radius: 4px;
+    padding: 0 12px;
+    height: 40px;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    
+    /* Inline SVG for the official Google "G" logo */
+    background-repeat: no-repeat;
+    background-position: 12px center;
+    padding-left: 20px; /* Leaves space for the logo */
+  }
+  .google-logo {
+    width: 18px;
+    height: 18px;
+    margin-right: 16px;
+  }
+  /* Google-specified hover state */
+  .google-btn:hover {
+    background-color: var(--google-hover-background);
+    box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+  }
+
+  /* Google-specified active/click state */
+  .google-btn:active {
+    background-color: var(--google-background);
+    box-shadow: none;
+  }
+
+  /* Optional disabled state layout */
+  .google-btn:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  #signInForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  #signInForm input {
+    border-radius: 10px;
+    background-color: var(--input-background);
+    border: 1px solid var(--input-border);
+    color: var(--text-color);
+    border-radius: 4px;
+    padding: 8px;
+    width: 200px;
+  }
+
+  #signInForm button {
+    border-radius: 10px;
+    background-color: var(--button-background);
+    color: var(--text-color);
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    cursor: pointer;
+  }
+
+    #signUpForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  #signUpForm input {
+    border-radius: 10px;
+    background-color: var(--input-background);
+    border: 1px solid var(--input-border);
+    color: var(--text-color);
+    border-radius: 4px;
+    padding: 8px;
+    width: 200px;
+  }
+
+  #signUpForm button {
+    border-radius: 10px;
+    background-color: var(--button-background);
+    color: var(--text-color);
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    cursor: pointer;
+  }
+
+  :root {
+  font-family: 'Comfortaa', sans-serif;
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+
+  /* Main colors */
+  --text-color: rgb(200, 200, 200);
+  --page-background: #252525;
+  --messenger-background: #252525;
+
+  /* Inputs */
+  --input-background: #3a3a3a;
+  --name-input-background: #424242;
+
+  /* Message form */
+  --message-form-background: #2e2e2e;
+  --message-button-background: #30525b;
+  --message-button-text: rgb(194, 178, 199);
+
+  /* Messages */
+  --sent-message-background: #6e6e6e;
+  --received-message-background: #4a4a4a;
+
+  /* Timestamps */
+  --timestamp-color: #96899c;
+
+  /* Buttons */
+  --button-background: #212121;
+  --button-hover-background: #2e2e2e;
+
+  /* Sidebar */
+  --sidebar-background: #343434;
+  --sidebar-button-background: #333333;
+
+  /* Google login */
+  --google-background: #2e2e2e;
+
+  /* Message controls */
+  --delete-button-background: #3a2525;
+  --delete-button-hover-background: #572f2f;
+  --delete-button-text: #d6aaaa;
+
+  /* Sender */
+  --sender-text-color: #d0d0d0;
+}
+
+
+/* ==============================
+   Global
+============================== */
+
+* {
+  color: var(--text-color);
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page-background);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  background: radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255,255,255,0.028) 0%, rgba(180, 210, 255, 0.012) 24%, transparent 70%);
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+body.pointer-moving::before {
+  opacity: 1;
+}
+
+.mouse-tilt {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transform-style: preserve-3d;
+}
+
+.mouse-tilt:hover {
+  box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+}
+
+/* ==============================
+   Pages
+============================== */
+
+#pages {
+  margin: 0;
+  background: var(--page-background);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-page,
+.content-page {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-shell,
+.page-shell {
+  width: min(100%, 520px);
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card,
+.page-card {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+}
+
+.auth-card h1,
+.page-card h1 {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+}
+
+.auth-subtitle,
+.page-card p {
+  margin: 0 0 18px;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+.auth-form,
+.page-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-form input,
+.auth-form button,
+.page-actions button,
+.google-btn {
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 12px 14px;
+}
+
+.auth-form input {
+  background: var(--input-background);
+  color: var(--text-color);
+}
+
+.auth-form button,
+.page-actions button,
+.google-btn {
+  background: var(--message-button-background);
+  color: var(--message-button-text);
+  cursor: pointer;
+}
+
+.auth-form button:hover,
+.page-actions button:hover,
+.google-btn:hover {
+  background-color: var(--button-hover-background);
+}
+
+.line-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 14px 0;
+  opacity: 0.7;
+}
+
+.google-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.google-logo {
+  width: 18px;
+  height: 18px;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.auth-link a {
+  color: #8dd3ff;
+  text-decoration: none;
+}
+
+.loading-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(37, 37, 37, 0.95);
+  color: white;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  z-index: 9999;
+}
+
+.loading-screen.show {
+  display: flex;
+}
+
+
+/* ==============================
+   Messenger
+============================== */
+
+#Messenger {
+  background: var(--messenger-background);
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+
+/* ==============================
+   Message Input
+============================== */
+
+#messageField {
+  color: var(--text-color);
+  background-color: var(--input-background);
+}
+
+#messageField::placeholder {
+  color: rgba(200, 200, 200, 0.55);
+}
+
+
+/* ==============================
+   Messages Container
+============================== */
+
+select{
+  background-color: var(--input-background);
+  color: var(--text-color);
+  border: 0;
+}
+
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  padding-bottom: 70px;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ==============================
+   Message Form
+============================== */
+
+#messageForm {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--message-form-background);
+  display: flex;
+  padding: 10px;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  align-items: center;
+  z-index: 1000;
+}
+
+#messageForm input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  margin-right: 10px;
+  border-radius: 20px;
+  border: 1px solid #2f2c32;
+  outline: none;
+}
+
+#messageForm input[type="text"]:focus {
+  border-color: var(--message-button-background);
+}
+
+#messageForm button {
+  background: var(--message-button-background);
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: var(--message-button-text);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#messageForm button:hover {
+  background-color: var(--button-hover-background);
+}
+
+#messageForm button:active {
+  transform: scale(0.95);
+}
+
+.imageUploadLabel{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:36px;
+
+    height:36px;
+
+    flex-shrink:0;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    font-size:22px;
+
+    transition:.2s;
+
+    margin-right: 10px;
+
+}
+
+.imageUploadLabel:hover{
+
+    background:rgba(255,255,255,.1);
+
+}
+
+
+/* ==============================
+   Messages
+============================== */
+
+.message {
+  max-width: 70%;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 15px;
+  position: relative;
+  word-wrap: break-word;
+  display: inline-block;
+  box-sizing: border-box;
+}
+
+.message.sent {
+  align-self: flex-end;
+  background-color: var(--sent-message-background);
+  border-bottom-right-radius: 0;
+}
+
+.message.received {
+  align-self: flex-start;
+  background-color: var(--received-message-background);
+  border-bottom-left-radius: 0;
+}
+
+
+/* ==============================
+   Message Sender
+============================== */
+
+.sender {
+  color: var(--sender-text-color);
+  font-weight: bold;
+  margin-bottom: 4px;
+  font-size: 0.9em;
+}
+
+
+/* ==============================
+   Timestamp
+============================== */
+
+.timestamp {
+  font-size: 0.75em;
+  color: var(--timestamp-color);
+  margin-top: 5px;
+  text-align: right;
+}
+
+
+/* ==============================
+   Delete Message Button
+============================== */
+
+/* ==============================
+   Delete Message Button
+============================== */
+
+.deleteMessageButton {
+  position: absolute;
+
+  top: 6px;
+  right: 6px;
+
+  background-color: var(--delete-button-background);
+  color: var(--delete-button-text);
+
+  border: none;
+  border-radius: 8px;
+
+  padding: 4px 8px;
+
+  font-size: 0.7em;
+
+  cursor: pointer;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+
+/* Show delete button when hovering over the message */
+
+.message:hover .deleteMessageButton {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+.deleteMessageButton:hover {
+  background-color: var(--delete-button-hover-background);
+}
+
+
+.deleteMessageButton:active {
+  transform: scale(0.95);
+}
+
+
+/* ==============================
+   User
+============================== */
+
+.User {
+  width: 100px;
+}
+
+
+/* ==============================
+   Name Input
+============================== */
+
+#nameField {
+  background-color: var(--name-input-background);
+  border: 0;
+  outline: none;
+}
+
+
+/* ==============================
+   General Buttons
+============================== */
+
+#submit_name,
+#servers,
+#themeUpload,
+#settings,
+#mod_server,
+#resetTheme,
+#new_server,
+.serverButton,
+.deleteMessageButton,
+#thememarketplace,
+#signInBtn,
+#logout,
+#global_server {
+  background-color: var(--button-background);
+  color: var(--text-color);
+  border: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+
+/* ==============================
+   Button Hover
+============================== */
+
+#submit_name:hover,
+#servers:hover,
+#themeUpload:hover,
+#settings:hover,
+#mod_server:hover,
+#resetTheme:hover,
+#new_server:hover,
+.serverButton:hover,
+.deleteMessageButton:hover,
+#thememarketplace:hover,
+#signInBtn:hover,
+#logout:hover,
+#global_server:hover {
+  background-color: var(--button-hover-background);
+}
+
+#submit_name:active,
+#servers:active,
+#themeUpload:active,
+#settings:active,
+#mod_server:active,
+#resetTheme:active,
+#new_server:active,
+.serverButton:active,
+.deleteMessageButton:active,
+#thememarketplace:active,
+#signInBtn:active,
+#logout:active,
+#global_server:active {
+  transform: scale(0.96);
+}
+
+
+/* ==============================
+   Server Buttons
+============================== */
+
+.serverButton {
+  width: 100%;
+  padding: 12px;
+  margin: 5px 0;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+
+/* ==============================
+   Sidebar
+============================== */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  background-color: var(--sidebar-background);
+  padding: 20px;
+  box-sizing: border-box;
+  transition: left 0.3s, right 0.3s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+}
+
+.sidebar.right {
+  right: -250px;
+}
+
+.sidebar.right.show {
+  right: 0;
+}
+
+.sidebar.left {
+  left: -250px;
+}
+
+.sidebar.left.show {
+  left: 0;
+}
+
+
+/* ==============================
+   Sidebar Button
+============================== */
+
+#side_btn {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  transition: left 0.3s, right 0.3s;
+  z-index: 1100;
+  background-color: var(--sidebar-button-background);
+  border: 0;
+  cursor: pointer;
+}
+
+#side_btn:hover {
+  background-color: var(--button-hover-background);
+}
+
+#logout {
+  margin-top: 575px;
+}
+
+body.sidebar-open #side_btn {
+  right: 260px;
+}
+
+body.sidebar-open #side_btn.left-position {
+  left: 260px;
+  right: auto;
+}
+
+/* ==============================
+   Google Login
+============================== */
+
+#g_id_onload {
+  background-color: var(--google-background);
+}
+
+
+/* ==============================
+   Empty Messages
+============================== */
+
+.empty {
+  text-align: center;
+  opacity: 0.6;
+  margin-top: 20px;
+  font-family: 'Comfortaa', sans-serif;
+}
+
+
+/* ==============================
+   Scrollbar
+============================== */
+
+#messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+#messages::-webkit-scrollbar-track {
+  background: var(--page-background);
+}
+
+.settings-panel {
+  width: min(560px, 90vw);
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-card h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.settings-card label {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.settings-card select,
+.settings-card input[type="file"] {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: var(--page-background);
+  color: var(--text-color);
+}
+
+.settings-status {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.settings-status.success {
+  color: #7ee88b;
+}
+
+.settings-status.error {
+  color: #ff8f8f;
+}
+
+#messages::-webkit-scrollbar-thumb {
+  background: var(--button-background);
+  border-radius: 10px;
+}
+
+#messages::-webkit-scrollbar-thumb:hover {
+  background: var(--button-hover-background);
+}
+
+/* ==================================================
+   Marketplace Layout
+================================================== */
+
+.marketplace-page{
+    min-height:100vh;
+}
+
+.marketplace-section{
+    padding:32px;
+}
+
+.marketplace-shell{
+    width:100%;
+    max-width:1700px;
+    margin:auto;
+}
+
+.marketplace-card{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:28px;
+
+    padding:30px;
+
+    border-radius:22px;
+
+    background:var(--messenger-background);
+
+}
+
+/* ==================================================
+   Header
+================================================== */
+
+.market-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:24px;
+
+}
+
+.market-header h1{
+
+    margin:0;
+
+    font-size:2rem;
+
+}
+
+.market-header p{
+
+    margin-top:8px;
+
+    opacity:.7;
+
+}
+
+.theme-search{
+
+    width:420px;
+
+    max-width:100%;
+
+    padding:14px 18px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:999px;
+
+    background:var(--input-background);
+
+    color:var(--text-color);
+
+    font-size:15px;
+
+}
+
+.theme-search::placeholder{
+
+    color:rgba(255,255,255,.45);
+
+}
+
+/* ==================================================
+   Featured Theme
+================================================== */
+
+.featured-theme{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:40px;
+
+    padding:30px;
+
+    border-radius:22px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #365d6c,
+        #4f7787
+    );
+
+}
+
+.featured-text{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+.featured-label{
+
+    display:inline-flex;
+
+    width:max-content;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    background:white;
+
+    color:#355d6a;
+
+    font-weight:bold;
+
+    font-size:.8rem;
+
+}
+
+.featured-preview{
+
+    width:320px;
+
+    height:190px;
+
+    border-radius:18px;
+
+    background:#252525;
+
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+/* ==================================================
+   Marketplace Body
+================================================== */
+
+.market-body{
+
+    display:grid;
+
+    grid-template-columns:260px 1fr;
+
+    gap:30px;
+
+}
+
+.market-sidebar{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.market-content{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+/* ==================================================
+   Sidebar Cards
+================================================== */
+
+.market-panel{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+    padding:18px;
+
+    border-radius:16px;
+
+    background:#303030;
+
+}
+
+.market-panel h3{
+
+    margin:0;
+
+    font-size:1rem;
+
+}
+
+.market-panel p{
+
+    margin:0;
+
+    opacity:.7;
+
+    font-size:.9rem;
+
+}
+
+/* ==================================================
+   Upload
+================================================== */
+
+.upload-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.upload-card input{
+
+    width:100%;
+
+}
+
+/* ==================================================
+   Filter Buttons
+================================================== */
+
+.filterButton{
+
+    width:100%;
+
+    padding:12px 16px;
+
+    border-radius:12px;
+
+    text-align:left;
+
+    background:#3a3a3a;
+
+    transition:.2s;
+
+}
+
+.filterButton:hover{
+
+    background:#454545;
+
+}
+
+.filterButton.active{
+
+    background:#4d7b88;
+
+    color:white;
+
+}
+
+/* ==================================================
+   Toolbar
+================================================== */
+
+.market-toolbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+.market-sort{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.market-sort select{
+
+    padding:10px 14px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:var(--input-background);
+
+    color:var(--text-color);
+
+}
+
+/* ==================================================
+   Theme Grid
+================================================== */
+
+.theme-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(280px,1fr)
+        );
+
+    gap:22px;
+
+}
+
+/* ==================================================
+   Empty
+================================================== */
+
+.empty{
+
+    padding:50px;
+
+    text-align:center;
+
+    opacity:.6;
+
+}
+
+/* ==================================================
+   Theme Cards
+================================================== */
+
+.theme-card{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    background:#323232;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+
+}
+
+.theme-card:hover{
+
+    transform:translateY(-6px);
+
+    border-color:rgba(123,197,255,.35);
+
+    box-shadow:
+        0 16px 30px rgba(0,0,0,.35);
+
+}
+
+.theme-card.active{
+
+    border:2px solid #7bc5ff;
+
+}
+
+/* ==================================================
+   Theme Preview
+================================================== */
+
+.theme-preview{
+
+    position:relative;
+
+    height:180px;
+
+    overflow:hidden;
+
+    background:#3b5663;
+
+}
+
+/* Fake MiniCord Preview */
+
+.preview-window{
+
+    position:absolute;
+
+    inset:16px;
+
+    border-radius:14px;
+
+    overflow:hidden;
+
+    display:flex;
+
+    background:#262626;
+
+}
+
+.preview-sidebar{
+
+    width:28%;
+
+    background:#303030;
+
+}
+
+.preview-chat{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    padding:12px;
+
+    gap:10px;
+
+}
+
+.preview-message{
+
+    height:18px;
+
+    width:70%;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,.15);
+
+}
+
+.preview-message:nth-child(2){
+
+    width:50%;
+
+}
+
+.preview-message:nth-child(3){
+
+    width:82%;
+
+}
+
+.preview-input{
+
+    margin-top:auto;
+
+    height:30px;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,.08);
+
+}
+
+/* ==================================================
+   Favorite Button
+================================================== */
+
+.favoriteButton{
+
+    position:absolute;
+
+    top:12px;
+
+    right:12px;
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:rgba(0,0,0,.45);
+
+    backdrop-filter:blur(10px);
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+    z-index:5;
+
+}
+
+.favoriteButton:hover{
+
+    transform:scale(1.08);
+
+}
+
+.favoriteButton.active{
+
+    background:#ff4d6d;
+
+    color:white;
+
+}
+
+/* ==================================================
+   Card Body
+================================================== */
+
+.theme-card-body{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    padding:18px;
+
+}
+
+.theme-card-body h3{
+
+    margin:0;
+
+    font-size:1.15rem;
+
+}
+
+.theme-author{
+
+    font-size:.9rem;
+
+    opacity:.7;
+
+}
+
+/* ==================================================
+   Badges
+================================================== */
+
+.theme-category{
+
+    display:inline-flex;
+
+    align-self:flex-start;
+
+    padding:5px 10px;
+
+    border-radius:999px;
+
+    background:#466876;
+
+    color:white;
+
+    font-size:.75rem;
+
+    font-weight:bold;
+
+}
+
+.theme-rating{
+
+    color:#FFD54A;
+
+    font-weight:bold;
+
+}
+
+.theme-downloads{
+
+    font-size:.85rem;
+
+    opacity:.65;
+
+}
+
+/* ==================================================
+   Actions
+================================================== */
+
+.theme-actions{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:10px;
+
+}
+
+.theme-actions button{
+
+    flex:1;
+
+    padding:10px;
+
+    border-radius:10px;
+
+    transition:.2s;
+
+}
+
+.theme-actions button:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/* ==================================================
+   Status
+================================================== */
+
+.settings-status{
+
+    margin-bottom:8px;
+
+    font-weight:bold;
+
+}
+
+.settings-status.success{
+
+    color:#77dd77;
+
+}
+
+.settings-status.error{
+
+    color:#ff7676;
+
+}
+
+.message .deleteIcon {
+  right: 5px;
+}
+
+.google-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--google-background);
+    color: var(--text-color);
+    font-size: 14px;
+    font-weight: 500;
+    font-family: "Roboto", sans-serif;
+    border: 1px solid #747775;
+    border-radius: 4px;
+    padding: 0 12px;
+    height: 40px;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    
+    /* Inline SVG for the official Google "G" logo */
+    background-repeat: no-repeat;
+    background-position: 12px center;
+    padding-left: 20px; /* Leaves space for the logo */
+  }
+  .google-logo {
+    width: 18px;
+    height: 18px;
+    margin-right: 16px;
+  }
+  /* Google-specified hover state */
+  .google-btn:hover {
+    background-color: var(--google-hover-background);
+    box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+  }
+
+  /* Google-specified active/click state */
+  .google-btn:active {
+    background-color: var(--google-background);
+    box-shadow: none;
+  }
+
+  /* Optional disabled state layout */
+  .google-btn:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  #signInForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  #signInForm input {
+    border-radius: 10px;
+    background-color: var(--input-background);
+    border: 1px solid var(--input-border);
+    color: var(--text-color);
+    border-radius: 4px;
+    padding: 8px;
+    width: 200px;
+  }
+
+  #signInForm button {
+    border-radius: 10px;
+    background-color: var(--button-background);
+    color: var(--text-color);
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    cursor: pointer;
+  }
+
+    #signUpForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  #signUpForm input {
+    border-radius: 10px;
+    background-color: var(--input-background);
+    border: 1px solid var(--input-border);
+    color: var(--text-color);
+    border-radius: 4px;
+    padding: 8px;
+    width: 200px;
+  }
+
+  #signUpForm button {
+    border-radius: 10px;
+    background-color: var(--button-background);
+    color: var(--text-color);
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    cursor: pointer;
+  }
+
+  /* ===========================================
+   Image Preview
+=========================================== */
+
+#imagePreview{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    margin:12px 0;
+
+    min-height:0;
+
+}
+
+.imagePreviewWrapper{
+
+    position:relative;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:10px;
+
+    border-radius:18px;
+
+    background:var(--input-background);
+
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+
+}
+
+.imagePreviewThumb{
+
+    width:140px;
+
+    max-height:140px;
+
+    border-radius:14px;
+
+    object-fit:cover;
+
+    display:block;
+
+}
+
+.imagePreviewRemove{
+
+    padding:8px 14px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    background:#d9534f;
+
+    color:white;
+
+    font-size:13px;
+
+    transition:.2s;
+
+}
+
+.imagePreviewRemove:hover{
+
+    filter:brightness(1.1);
+
+}
+
+.senderRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #444;
+}
+
+.sender {
+    font-weight: bold;
+    color: var(--sender-text-color);
+}
+
+/* ==============================
+   Owner Invite Section
+============================== */
+
+#ownerInviteSection {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#ownerInviteSection h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgb(220,220,220);
+    text-align: center;
+    letter-spacing: 0.3px;
+}
+
+#inviteCodeBox {
+    width: 100%;
+    box-sizing: border-box;
+
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+
+    border-radius: 12px;
+
+    padding: 10px 12px;
+
+    color: white;
+    font-size: 15px;
+    font-family: "Comfortaa", sans-serif;
+    text-align: center;
+    letter-spacing: 2px;
+
+    outline: none;
+    user-select: all;
+}
+
+#inviteCodeBox:focus {
+    border-color: rgba(255,255,255,0.18);
+}
+
+#copyInviteBtn {
+    width: 100%;
+
+    padding: 10px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: rgba(255,255,255,0.08);
+    color: white;
+
+    font-family: "Comfortaa", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+}
+
+#copyInviteBtn:hover {
+    background: rgba(255,255,255,0.14);
+}
+
+#copyInviteBtn:active {
+    transform: scale(0.97);
+    background: rgba(255,255,255,0.18);
+}
