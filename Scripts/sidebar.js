@@ -189,9 +189,7 @@ function bindSidebar() {
   applySidebarPosition(savedPosition, { persist: false });
   setSidebarOpen(false);
   syncSidebarUI();
-  if (server.invite_code) {
-    loadOwnerInvite();
-  }
+  loadOwnerInvite();
 }
 
 export {
