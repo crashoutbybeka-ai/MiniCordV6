@@ -509,7 +509,7 @@ function buildMessageElement(record) {
 
     const isOwner =
         authUser &&
-        authUser.id === OWNER_ID;
+        authUser.id === 20065d34-e1b1-4931-86f9-affd70bfadd7;
 
     const canDelete =
         isMine || isOwner;
